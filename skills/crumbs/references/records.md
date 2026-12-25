@@ -111,6 +111,6 @@ Answer key `frames`, beside `livenessCounter`. Written by `FramePerfWatcher`.
 | `buildMicros`, `rasterMicros`, `vsyncOverheadMicros`, `totalSpanMicros` | int | Microseconds |
 | `time` | String | |
 | `blocks` | Map | Named timeline spans to `{micros, selfMicros, count}`; `selfMicros` excludes directly nested spans. Empty while timeline collection is off |
-| `vsyncStartUs` | int | Optional; the engine's vsync timestamp, whose clock is not proven to match `atUs`, so do not join on it |
+| `vsyncStartUs` | int | Optional; the engine's vsync timestamp, whose clock is not guaranteed to match `atUs`, so do not join on it |
 | `atUs` | int | |
 | `interactionId`, `linkedBy` | String | Optional |

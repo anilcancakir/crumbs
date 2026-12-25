@@ -113,6 +113,6 @@ Timeline on disk:
 - Crumbs hooks no HTTP client: capture comes from the app's own interceptor calling `CrumbsStore.recordHttp`, and `CrumbsStore.pendingHttpCount` stays 0 until an adapter implements `pendingCount`: `lib/src/adapters/http_adapter.dart`
 - The model buffer has no extension, so no agent can read it: `CrumbsStore.recentModels`
 - `livenessCounter` advances from a post-frame callback, which also runs while a deferred first frame keeps frames from the engine: `lib/src/watchers/frame_perf_watcher.dart`
-- `vsyncStartUs` is not proven to share the `atUs` clock: `lib/src/records/frame_perf_record.dart`
+- `vsyncStartUs` is not guaranteed to share the `atUs` clock: `lib/src/records/frame_perf_record.dart`
 
 Last reviewed: 2026-11-18, after `MagicLogWatcher` joined the Magic producers in `magic_devtools` 1.1.0.
