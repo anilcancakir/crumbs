@@ -644,7 +644,7 @@ to attribute jank to a specific widget or layout phase after driving an interact
 | `frames[].totalSpanMicros` | integer | yes | Total frame span in microseconds |
 | `frames[].time` | string | yes | ISO 8601 device-local wall clock, no offset; join on `atUs` |
 | `frames[].blocks` | object | yes | Named span to `{micros, selfMicros, count}`; empty when no measurement session is collecting. `micros` is inclusive of nested children, `selfMicros` is exclusive (`micros` minus directly nested children's combined duration) |
-| `frames[].vsyncStartUs` | integer | no | Vsync signal timestamp from `FrameTiming.timestampInMicroseconds(FramePhase.vsyncStart)`. Clock parity with `atUs` is NOT proven; treat a comparison as needing a live-engine run, not a unit-test guarantee |
+| `frames[].vsyncStartUs` | integer | no | Vsync signal timestamp from `FrameTiming.timestampInMicroseconds(FramePhase.vsyncStart)`. The engine does not guarantee that it shares a clock with `atUs`, so do not compare the two |
 | `frames[].atUs` | integer | yes | Monotonic microsecond timestamp from `FlutterTimeline.now`, captured at record construction |
 | `frames[].interactionId` | string | no | Correlates this record to others captured during the same logical interaction |
 | `frames[].linkedBy` | string | no | How `interactionId` was derived: `zone` \| `frame` \| `window`. `window` carries no `interactionId`; match those records by `atUs` falling close together, since each record stamps its own `atUs` when it is built and a nearby value does not prove a shared cause |
